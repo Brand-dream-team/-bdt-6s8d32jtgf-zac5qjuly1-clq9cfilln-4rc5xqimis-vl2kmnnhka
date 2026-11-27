@@ -20,7 +20,7 @@ Work in a project folder per video (e.g. `projects/<short-name>/`). Deliver fini
 
 ## 1. Read the picks
 
-Studio picks arrive as lines like `Preset: Pink Pop`, `Colors: Guided Blush (...)`, `Captions: ...`, `Effects: ...`, `Floating cards: ...`, `Post caption: ...`. Follow them. If there are no picks, ask only what's missing with tap options: preset (The Original Yap, Soft Glass, Bold Highlight, Pink Pop, Typewriter, Pink Label, Chunky Word) and colors (default: their Brand DNA colors, else Guided Blush). `palettes.json` has every palette's role colors.
+Studio picks arrive as lines like `Preset: Pink Pop`, `Colors: Guided Blush (...)`, `Captions: ...`, `Effects: ...`, `Floating cards: ...`, `Post caption: ...`. Follow them. If there are no picks, ask only what's missing with tap options: preset (The Original Yap, Signature Talk, Soft Glass, Bold Highlight, Pink Pop, Typewriter, Pink Label, Chunky Word) and colors (default: their Brand DNA colors, else Guided Blush). `palettes.json` has every palette's role colors.
 
 ## 2. Prepare each video
 
@@ -63,6 +63,7 @@ Build the cut base once per video, then render the preset:
 ```
 python3 scripts/make_base.py "<project>"     # The Original Yap, Pink Pop, Typewriter, Pink Label and Chunky Word (Soft Glass / Bold build it themselves)
 python3 scripts/yap.py "<project>"           # The Original Yap (adds its own sounds)
+python3 scripts/signature.py "<project>"     # Signature Talk (after make_base.py; no sounds)
 python3 scripts/soft_glass.py "<project>"
 python3 scripts/bold_highlight.py "<project>"
 python3 scripts/pinkpop.py "<project>"
@@ -78,6 +79,12 @@ Output goes to `<project>/out/`.
 - **Captions** are automatic: one bold white word at a time, a few inches under the chin (`caption_y`, default 1360; check a frame and move it if it covers the face). Put 4 to 8 `emphasis` words per 30 seconds (the words they lean on); those bounce with a pop.
 - **Handwritten pop-ups** (`"notes"`), 1 or 2 per video: a short line that repeats or answers what they're saying, like "you don't have to have it all figured out", at the moment they say it.
 - No other effects unless they ask. If the picks don't name a preset, use The Original Yap.
+
+### Signature Talk (`signature.py`): clean one-word talking style
+`python3 scripts/make_base.py <project>` then `python3 scripts/signature.py <project>`.
+- **Hook** (`"hook": {"line1", "line2", "italic"}`): written from what they say, two short lines, exactly ONE word in `"italic"`. It types itself in at the top with a cursor for about 3 seconds: tight bold white sans, the italic word in Playfair Display Italic in their color.
+- **Then one word at a time above the head**: small words bold white, meaningful words in the big italic in their color (force with `"emphasis"`, block with `"plain"`). Check a frame: `"word_y"` (default 430) must sit above the head, never on the face.
+- Soft shadow only. No pop-ups, effects or sound effects unless they ask.
 
 ### Soft Glass and Bold Highlight: `cards`
 3 to 6 pop-ups, each tied to a phrase (`at` = exact lowercase words from the transcript; optional `after`, `offset`, `dur`). Types:
