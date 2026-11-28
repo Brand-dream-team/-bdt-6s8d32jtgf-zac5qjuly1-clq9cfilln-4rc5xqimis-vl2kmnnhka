@@ -4,3 +4,8 @@ Files starting with BDT and the Studio-pick fonts were renamed/subset for video 
 licenses still apply: https://openfontlicense.org  ·  https://www.apache.org/licenses/LICENSE-2.0
 
 Shadows Into Light Two (ShadowsIntoLightTwo-Regular.ttf): Copyright Kimberly Geswein. SIL Open Font License 1.1 (https://openfontlicense.org).
+Great Vibes (GreatVibes-Regular.ttf): Copyright TypeSETit. SIL Open Font License 1.1 (https://openfontlicense.org).
+Pinyon Script (PinyonScript-Regular.ttf): Copyright Nicole Fally. SIL Open Font License 1.1 (https://openfontlicense.org).
+Bodoni Moda (BodoniModa-VF.ttf): Copyright The Bodoni Moda Project Authors. SIL Open Font License 1.1 (https://openfontlicense.org).
+Cormorant Garamond (CormorantGaramond-VF.ttf): Copyright The Cormorant Project Authors. SIL Open Font License 1.1 (https://openfontlicense.org).
+Playfair Display (PlayfairDisplay-VF.ttf): Copyright The Playfair Display Project Authors. SIL Open Font License 1.1 (https://openfontlicense.org).

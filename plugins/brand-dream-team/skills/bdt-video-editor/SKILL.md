@@ -1,6 +1,6 @@
 ---
 name: bdt-video-editor
-description: Use when a creator sends Brand Dream Team Studio picks ("Brand Dream Team: edit my video", "B-roll Matchmaker", "edit my vlog"), attaches a talking video to edit into a Reel/TikTok/Short, asks to edit everything in their Raw footage folder, or wants several videos or versions edited at once. If they ask how or where to edit but sent no video, use the brand-dream-team-setup skill (Step 5) instead.
+description: Use when a creator sends Brand Dream Team Studio picks ("Brand Dream Team: edit my video", "edit my vlog", "edit my YouTube video"), attaches a talking video to edit into a Reel/TikTok/Short, asks to edit everything in their Raw footage folder, or wants several videos or versions edited at once. If they ask how or where to edit but sent no video, use the brand-dream-team-setup skill (Step 5) instead.
 ---
 
 # Brand Dream Team: Video Editor
@@ -217,39 +217,33 @@ Deliver each video with a short note: preset, colors, hook, effects and where th
 - **"Give me 3 versions"** (or 2 to 5): same video, different hooks and opening, a different pick of effects, and (if asked) a different order of their own sentences. Name them `-v1`, `-v2`, `-v3`. Show all hooks in the storyboard first.
 - Default is 1 version per video.
 
-## 8. B-roll Matchmaker
-
-For "Brand Dream Team: B-roll Matchmaker". The B-roll library is `Desktop/Brand Dream Team/B-roll/` (or a `B-roll` folder in the project when clips are attached). `library.json` there lists every sorted clip.
-
-1. **Look:** `python3 scripts/broll_look.py <work>/look <new clips and photos...>` makes contact sheets (3 frames per clip, numbered) and `clips.json`. Read every sheet.
-2. **Sort:** write `<work>/sort.json` (format at the top of `scripts/broll_sort.py`): a folder for each clip (their folder names if given, otherwise ones like Business, Motherhood, Faith, Lifestyle, Outfits, Food, Outside, Studio Spaces, Photos), a short `about` line, and `best` = [start, length] of its nicest steady 2 to 3 seconds. Mark clips that already have captions burned in, or are unusable, `"skip": true`. Then `python3 scripts/broll_sort.py <work>/sort.json`. It copies (never moves), never duplicates, and updates `library.json`. Tell them in one line what went where.
-3. **Write first:** pick clips from the folder asked for (or the best fit) using `library.json` `about` lines, and write the text in their voice from their Brand DNA. Show the 3 versions (text plus which clips, in order) and wait for a yes.
-   - **POV:** one line starting "POV:", 3 to 5 clips, about 2.2 s each.
-   - **Prayer reel ("Girl pray" style):** when the creator asks for a prayer reel and their saved style is this one (Destiny's), set `"style": "girl_pray"` in `text`: a short header like "Girl pray," in a heavy rounded font in their pink (`header_color`) with a white outline, then the whole prayer in bold white (`body_color` "white") or light pink ("accent", `body_hex`), centered, tight lines, light dim. One line break between sentences, no blank lines, unless they ask.
-   - **Long Thought:** two ways. **Full prayer** (default for prayers and longer thoughts): the whole text on screen at once, centered, footage dimmed, with an optional big header in the brand color with a white outline ("Girl pray,"); set `"body_color"` to white or accent, and `"font": "rounded"` if their brand uses a soft rounded font. Give about 1 s of screen time per 3 to 4 words (3 to 5 clips). **Line by line:** 3 to 5 short parts, one per clip, about 2.6 s each.
-   - **Tips list:** a title (first clip) plus one tip per following clip, about 2.4 s each.
-   - **On-screen hook:** one bold line (use `\n` to choose the line break) over a quick montage of 5 to 7 clips at 1.2 to 1.4 s; `accent_words` turn their brand color.
-4. **Make:** one `reel.json` per version (format at the top of `scripts/broll_reel.py`; `ss` = the clip's `best` start), then `python3 scripts/broll_reel.py reel.json`.
-   - **Look = their preset** (`"look"`: soft_glass, bold_highlight, pink_pop, typewriter, pink_label, chunky_word) so the reel matches their brand: white words in that preset's fonts, no boxes or highlights, with 1 to 3 `accent_words` in their brand color (and the preset's accent font, e.g. Playfair italic for Soft Glass). Colors come from their palette.
-   - Use **their own clips and photos** from their library (photos too: give each about 1.6 s with a slow zoom). Never use sample or stock media. No library yet (phone users)? Ask them to attach 10 to 30 clips and photos in this chat, then sort and use those.
-   - The script places the words off faces, dims the footage a touch when it's bright, and adds a thin black outline only over very bright footage. Override with `text_y`, `dim` (0 to 0.3) and `outline` (true or false) if a frame check says so.
-   - No music unless they attach some, so they can add Instagram audio. Versions differ in text and clip order. Name them `-v1`, `-v2`, `-v3`.
-5. Check 3 frames of each (text readable, off faces, nothing cut off) and deliver all 3, with a post caption if the picks ask for one.
-
-## YouTube look (coming soon, for the creator's own testing)
-Wide (16:9) talking videos: dark frosted-glass cards, a dark split panel the speaker slides away from, bold white type with pink italic serif accent words, and two-line subtitles at the bottom left.
+## YouTube videos ("Brand Dream Team: edit my YouTube video")
+Wide (16:9, 1920×1080) talking videos: frosted cards, a split panel the speaker slides away from, bold white type with accent words in their accent font, two-line subtitles at the bottom left.
 ```
 python3 scripts/prepare.py "<video>" "<project>"
 # edit.json: "size": [1920, 1080], "punch": 1.06, plus a "yt" block (see the top of scripts/yt_look.py)
 python3 scripts/make_base.py "<project>"
 python3 scripts/yt_look.py "<project>"
 ```
-`yt` holds: `accent` (subtitle words in pink serif), `titles` (big title + serif word), `checklist` (frosted card that ticks), `list` (numbered split panel), `compare` (split panel rows, optional `thumbs`), and `fx`, a list of {type, at or start, dur, ...}: `clock`, `calc` (counting number + pills), `meter` (big number + filling blocks), `plan` (Claude quick plan with Yes/No and cursor), `prompt` (typing box), `note`, `message`, `days` (white "7 days" card), `name` (name intro), `corner` (corner word), `cta` (frosted pill + bouncing arrow), `phone` (vertical clip in a phone frame + pills), `folder`, `timeline`, `presets` (full white page of cards), `panel_check` (split panel checklist + screenshot), `panel_app` (split panel app window + pills). Put each on the line it fits; one at a time.
-Brand: colors come from their `palette` (accent → the light accent on dark glass and a deeper shade on white cards; `on_accent` → text on accent pills), and fonts follow their reel preset (`"look"`: soft_glass, bold_highlight, pink_pop, typewriter, pink_label, chunky_word). Their `brand_fonts` apply here too (or `yt.fonts` to override just the YouTube look). Never use Destiny's pinks for someone else's video unless their palette is pink.
+**Studio options → edit.json**
+- "Open with my strongest moment": read the transcript, pick the most powerful 5–10 seconds (a full thought, not cut mid-sentence) and set `"cold_open": [start, end]` (source seconds). It plays first, then the video from the top.
+- "Cut pauses and bad takes" off → `"cut_pauses": false`. On (default): pauses are cut; also leave out obvious retakes by trimming `start`/`end` or splitting into two projects.
+- "Subtitles" off → leave the subtitle step out (`"yt": {"subs": false}`); on → two-line subtitles.
+- "Also make 3 Shorts": after the long video, cut 3 of the strongest 20–45 s moments and edit each as a 9:16 reel with their Reels preset (section 1 onward). Deliver them with the long video.
 
-## 9. Vlogs
+**Studio edit names → `yt` keys** (only use the ones they picked; place each on the line it fits, one at a time, words from their own transcript):
+Big title → `titles` · Checklist → `checklist` · Slide-over list → `list` · Slide-over text → `compare` · Before / after → `compare` with `thumbs` · Slide-over screen → `fx` `panel_app` (their screen recording or screenshot) · Showcase grid → `presets` · and in `fx`: Name card `name`, Corner words `corner`, Corner note `note`, Call to action `cta`, Clock card `clock`, Day counter `days`, #1 meter `meter`, Message pop-up `message`, Calculator `calc`, Pop-up plan `plan`, Phone + folder `phone`/`folder`, Glass type `glass_type`, Cover story `cover_story`, Labels `labels`, Keyword cloud `keyword_cloud`, Terminal `terminal`, Style cards `style_cards`, Feature tags `feature_tags`, Prompt box `prompt_box`, Screenshot drop `screenshot_drop`, Sale notifications `sale_notifications`, iPhone notification `iphone_notification`, Digital zoom `digital_zoom`, Green screen `green_screen`, Push-back reveal `push_back`, Photo wall `photo_wall`.
+Effects that need pictures (style cards, photo wall, push-back, screenshot drop, green screen picture) use the creator's own photos or screenshots, never stock or someone else's. If they didn't attach any, ask, or skip that effect and say so.
+`yt` also holds `accent` (subtitle words drawn in the accent font). Send the plan with timestamps first; render after they confirm.
+Brand: colors come from their `palette` (accent → the light accent on dark glass and a deeper shade on white cards; `on_accent` → text on accent pills), and fonts follow their reel preset (`"look"`). Their `brand_fonts` apply here too (or `yt.fonts` to override just the YouTube look). Never use Destiny's pinks for someone else's video unless their palette is pink. Never color-grade the footage; HDR is converted to SDR only.
 
-For "Brand Dream Team: edit my vlog": order clips by when they were filmed, keep the best moments to the length asked (30, 60 or 90 s), and add only the pieces picked: Timestamps (small time labels), Montage intro (6 quick moments in about 2 s), Title card (series name, optional typed-on line), Subtitles (when they talk), Light flash transitions, Sit-down ending, Day in order. Storyboard first. If they ticked the voiceover script, write short lines, one per clip, timed to the finished vlog, for them to read in CapCut. Offer to turn it into a carousel when done.
+## 9. Vlogs ("Brand Dream Team: edit my vlog")
+The picks name one of 11 looks plus its text, a title color and optional extras. Use `scripts/vlog_styles.py`:
+1. Look at every clip (frames + any speech) and pick the best moments, in the order they were filmed: about 1–1.3 s each (mini vlog about 0.85 s). The length follows their clips; don't pad or force 30/60/90 s.
+2. Send the storyboard (clip, moment, why) and wait for a yes.
+3. Write `<project>/vlog.json` (format at the top of the script): `style` (glimpse, dayinmylife, adayin, weekenddiaries, dailyvlog, minivlog, weekendglow, travel, scriptdiaries, recap, morning), `text` (their fields, in order), `color` (title color hex), `extras`, `clips` [{file, start, dur, label}] (labels only matter for Time stamps), `name`.
+4. `python3 scripts/vlog_styles.py "<project>"` → `<project>/out/<name>.mp4`.
+Rules: no music (they add a sound in the app), no color grade (HDR → SDR only), the clips keep their own look. Their own saved vlog presets (My Presets) come before these looks when picked. Offer to make it a carousel when done.
 
 ## Carousels ("make it a carousel")
 

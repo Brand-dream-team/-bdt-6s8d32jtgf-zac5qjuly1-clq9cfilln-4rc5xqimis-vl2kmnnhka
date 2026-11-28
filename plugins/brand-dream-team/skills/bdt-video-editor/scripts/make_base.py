@@ -35,6 +35,7 @@ st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", sil)]
 en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", sil)]
 START, END, PAD = CFG["start"], CFG["end"], 0.09
 cuts = [(s + PAD, e - PAD) for s, e in zip(st, en) if s > START and e < END and (e - s - 2 * PAD) > 0.15]
+if CFG.get("cut_pauses", True) is False: cuts = []   # Studio option "Cut pauses and bad takes" turned off
 keep, t = [], START
 for a, b in cuts:
     keep.append((t, a)); t = b
@@ -49,6 +50,21 @@ def remap(x):
     return out
 total = sum(b - a for a, b in keep)
 for w in words: w["t"] = remap(w["s"])
+# "Open with my strongest moment": "cold_open": [start, end] in source seconds plays first, then the video from the top
+CO = CFG.get("cold_open")
+if CO:
+    co_len = CO[1] - CO[0]
+    dup = [dict(w, t=w["s"] - CO[0], e=w.get("e", w["s"] + 0.3)) for w in words if CO[0] <= w["s"] < CO[1]]
+    for w in words: w["t"] += co_len
+    words = dup + words
+    _main = list(keep); keep = [tuple(CO)] + keep; total += co_len
+    def remap(x, _m=_main, _c=co_len):
+        out = 0.0
+        for a, b in _m:
+            if x >= b: out += b - a
+            elif x >= a: return _c + out + (x - a)
+            else: return _c + out
+        return _c + out
 
 # ---------- 3. base video: jump cuts with alternating punch-in ----------
 vw, vh = [int(x) for x in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", SRC], capture_output=True, text=True).stdout.strip().split(",")[:2]]
@@ -73,6 +89,6 @@ if not os.path.exists(base):
 
 
 # timeline for other presets (Typewriter): remapped word times
-for w in words: w["te"] = remap(w.get("e", w["s"] + 0.3))
+for w in words: w["te"] = (w["t"] + (w.get("e", w["s"] + 0.3) - w["s"])) if CO and w["t"] < CO[1] - CO[0] and w in dup else remap(w.get("e", w["s"] + 0.3))
 json.dump([{"w": w["w"], "t": round(w["t"], 2), "te": round(w["te"], 2)} for w in words], open(os.path.join(WORK, "timeline_words.json"), "w"))
 print("base:", base, "length:", round(total, 2), "s")

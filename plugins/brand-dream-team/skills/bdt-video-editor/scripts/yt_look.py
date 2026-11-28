@@ -8,6 +8,11 @@ edit.json "yt": {
   "list":    [{"at": "ask god to silence", "label": "...", "title": "Ask God", "accent": "to", "items": [["silence the voices", "silence the"], ...], "until": "promise you"}],
   "compare": [{"at": "promise you you will", "rows": [{"label": "...", "text": "a", "accent": "happier life", "at": "happier"}], "until": "focused"}]
 }
+"fx": [{"type": "<name>", "at": "words", "dur": 3.5, ...}] also takes the Reels effects rebuilt for 16:9 (yt_fx.py):
+  glass_type {word} · cover_story {title, sub, lines[]} · labels {items[], at[] seconds} · digital_zoom {word} · keyword_cloud {words[], span}
+  terminal {title, command, items[]} · style_cards {names[], photos[], tag} · feature_tags {items[] text or {text, icon}} · prompt_box {header, text}
+  screenshot_drop {image} · sale_notifications {app, title, body, count} · iphone_notification {app, title, body} · green_screen {image or title + accent}
+  push_back {photos[]} · photo_wall {photos[]}   (photos/images: paths relative to the project folder; use the creator's own pictures)
 Every "at"/"until" is exact lowercase words from the transcript (first match after the previous effect)."""
 import json, os, subprocess, sys
 import numpy as np, cv2
@@ -173,15 +178,16 @@ def title_imgs(f, d):
         clean = reg.mean() > 170 and reg.std() < 38
         top = text_layer([(d["top"], BLACK(84), INK if clean else (255, 255, 255))], 84)
         acc = text_layer([(d["word"], SERIF(112), PINK_D if clean else PINK_L)], 112)
-        if not clean: top, acc = shadowed(top, 14, .6)[0], shadowed(acc, 14, .6)[0]; x, y = x - 42, y - 42
-        _tc[k] = (top, acc, x, y)
+        pad = 0
+        if not clean: top, acc = shadowed(top, 14, .6)[0], shadowed(acc, 14, .6)[0]; x, y = x - 42, y - 42; pad = 42
+        _tc[k] = (top, acc, x, y, pad)
     return _tc[k]
 
 def draw_title(f, t, s, e, d):
-    top, acc, x, y = title_imgs(f, d); a = ease((t - s) / 0.35) * (1 - ease((t - e + 0.3) / 0.3)); dy = 24 * (1 - ease((t - s) / 0.4))
+    top, acc, x, y, pad = title_imgs(f, d); a = ease((t - s) / 0.35) * (1 - ease((t - e + 0.3) / 0.3)); dy = 24 * (1 - ease((t - s) / 0.4))
     over(f, top, x, y + dy, a)
     a2 = ease((t - s - 0.25) / 0.35) * (1 - ease((t - e + 0.3) / 0.3))
-    over(f, acc, x - 4, y + top.height - 18 + 24 * (1 - ease((t - s - 0.25) / 0.4)), a2)
+    over(f, acc, x - 4, y + top.height - pad * 2 - 32 + 24 * (1 - ease((t - s - 0.25) / 0.4)), a2)
 
 def draw_check(f, t, s, e, d):
     c, ticks = d; a = ease((t - s) / 0.35) * (1 - ease((t - e + 0.35) / 0.35))
@@ -506,6 +512,8 @@ DRAW = {"clock": d_clock, "calc": d_calc, "meter": d_meter, "plan": d_plan, "pro
         "name": d_name, "corner": d_corner, "cta": d_cta, "phone": d_phone, "folder": d_folder, "timeline": d_timeline, "presets": d_presets,
         "panel_check": d_panel_check, "panel_app": d_panel_app}
 SPLIT_TYPES = {"panel_check", "panel_app"}
+import yt_fx as YFX
+YFX.ACC[0] = tuple(PINK_L)
 cur = 0.0
 for e_ in Y.get("fx", []):
     if "start" in e_: s_ = e_["start"]; en_ = s_ + e_.get("dur", 4)
@@ -513,6 +521,12 @@ for e_ in Y.get("fx", []):
     if "hits" in e_: e_["_hits"] = [s_ + h for h in e_["hits"]]
     elif e_["type"] in ("panel_check",): e_["_hits"] = [s_ + 0.8 + i * 0.7 for i in range(len(e_.get("items", [])))]
     elif e_["type"] == "panel_app": e_["_hits"] = [s_ + 1.2 + i * 0.6 for i in range(len(e_.get("pills", [])))]
+    if e_["type"] in YFX.FX:   # Reels effects rebuilt for 16:9 (yt_fx.py); keys are the same names as in the Studio
+        P_ = dict(e_)
+        for k_ in ("image", "photos"):
+            if isinstance(P_.get(k_), str): P_[k_] = os.path.join(WORK, P_[k_]) if not os.path.isabs(P_[k_]) else P_[k_]
+            if isinstance(P_.get(k_), list): P_[k_] = [x if os.path.isabs(x) else os.path.join(WORK, x) for x in P_[k_]]
+        e_ = {"_obj": YFX.FX[e_["type"]](P_), "type": e_["type"]}
     EV.append((s_, en_, e_["type"], e_))
     if e_["type"] in SPLIT_TYPES: SPLIT.append((s_, en_))
 EV.sort(key=lambda r: 0 if r[2] == "presets" else 1)
@@ -574,7 +588,7 @@ while True:
     t = n / FPS
     if STILLS:
         if not any(abs(t - x) < 0.5 / FPS for x in STILLS): n += 1; continue
-    f = np.frombuffer(raw, np.uint8).reshape(H, W, 3).astype(np.float32)
+    f = np.frombuffer(raw, np.uint8).reshape(H, W, 3).astype(np.float32); f0 = f.copy()
     k = split_amt(t); px = W
     if k > 0: px = apply_split(f, t, k)
     for s, e, kind, d in EV:
@@ -584,7 +598,8 @@ while True:
         elif kind == "list": draw_list(f, t, s, e, d, px)
         elif kind == "compare": draw_compare(f, t, s, e, d, px)
         elif kind in DRAW: DRAW[kind](f, t, s, e, d, px)
-    if not any(k_ == "presets" and s_ <= t <= e_ for s_, e_, k_, d_ in EV): draw_subs(f, t, px)
+        elif "_obj" in d: d["_obj"].draw(f, f0, t - s, e - s)
+    if Y.get("subs", True) and not any(k_ == "presets" and s_ <= t <= e_ for s_, e_, k_, d_ in EV): draw_subs(f, t, px)
     if STILLS: Image.fromarray(np.clip(f, 0, 255).astype(np.uint8)).save(os.path.join(out, f"still_{t:05.1f}.jpg"), quality=88); n += 1; continue
     wr.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes()); n += 1
 if not STILLS: wr.stdin.close(); wr.wait()
