@@ -218,6 +218,12 @@ Deliver each video with a short note: preset, colors, hook, effects and where th
 - Default is 1 version per video.
 
 ## YouTube videos ("Brand Dream Team: edit my YouTube video")
+**Long videos never go through the chat.** Claude chats can't take files over about 500 MB, and an 8-minute phone video is usually 1–3 GB. YouTube edits run on their computer, in the Claude desktop app, from `Desktop/Brand Dream Team/Raw footage/` (the file they name in the picks, or the newest video there). If they're on their phone, try to attach a long video, mention a size limit or an upload that failed, or the folder has no video, reply right away with these steps and nothing else:
+1. On your computer, put the video in **Desktop → Brand Dream Team → Raw footage** (AirDrop or iCloud/Google Photos to the computer first if it's on your phone).
+2. Open the **Claude desktop app** on that computer and paste your picks in a new chat. Don't attach the video.
+3. Claude finds it in the folder and shows you the plan first.
+If they can't use a computer: export it at 1080p (CapCut → Export → 1080p) or split it into parts under 500 MB, then attach those.
+
 Wide (16:9, 1920×1080) talking videos: frosted cards, a split panel the speaker slides away from, bold white type with accent words in their accent font, two-line subtitles at the bottom left.
 ```
 python3 scripts/prepare.py "<video>" "<project>"
