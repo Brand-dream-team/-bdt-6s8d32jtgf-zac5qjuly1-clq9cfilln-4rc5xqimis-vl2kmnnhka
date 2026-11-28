@@ -222,7 +222,7 @@ Deliver each video with a short note: preset, colors, hook, effects and where th
 1. On your computer, put the video in **Desktop → Brand Dream Team → Raw footage** (AirDrop or iCloud/Google Photos to the computer first if it's on your phone).
 2. Open the **Claude desktop app** on that computer and paste your picks in a new chat. Don't attach the video.
 3. Claude finds it in the folder and shows you the plan first.
-If they can't use a computer: export it at 1080p (CapCut → Export → 1080p) or split it into parts under 500 MB, then attach those.
+YouTube editing needs a computer. If they don't have one, say so kindly and offer what works from the phone (Reels and Vlogs). Never suggest exporting, compressing or splitting the video.
 
 Wide (16:9, 1920×1080) talking videos: frosted cards, a split panel the speaker slides away from, bold white type with accent words in their accent font, two-line subtitles at the bottom left.
 ```
