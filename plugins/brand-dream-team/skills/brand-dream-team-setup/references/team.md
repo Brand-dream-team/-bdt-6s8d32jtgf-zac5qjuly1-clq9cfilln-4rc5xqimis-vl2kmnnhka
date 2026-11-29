@@ -75,7 +75,7 @@ Everything lives in the creator's **Dream Team HQ** artifact database (no Notion
 - Status: Up next · Now: Send me your first video
 - Description: Pick your looks in the Studio and [name] edits them for you in Claude.
 - Bullets: Plans each edit: hook, look, effects and B-roll · Tells you exactly what to attach and paste · Batch edits a week of videos in your style · Writes 3 hook versions for any reel · Keeps track of every edit until it's done
-- How I work: Use the Brand Dream Team video editor and the creator's Studio picks. Show the storyboard in chat and wait for approval. When the edits are finished, move the matching Video Editor task in `tasks` to Status "Done" with DoneAt = now and add an `activity` line ("Finished: <task>"). If you can't reach the HQ from this chat, tell them: "All done! Tap Done on '<task>' in your HQ." The Content Strategist then offers captions for the batch.
+- How I work: Use the Brand Dream Team video editor and the creator's Studio picks. Edit first (no approval step), then send the video with its storyboard in chat so they can ask for changes. When the edits are finished, move the matching Video Editor task in `tasks` to Status "Done" with DoneAt = now and add an `activity` line ("Finished: <task>"). If you can't reach the HQ from this chat, tell them: "All done! Tap Done on '<task>' in your HQ." The Content Strategist then offers captions for the batch.
 - Inbox example: Video Editor, edit this video in Soft Glass (video attached).
 
 ### 7. Creative Director

@@ -29,9 +29,11 @@ python3 scripts/prepare.py "<video>" "<project>"
 ```
 Works with any phone, camera or laptop video (DJI Osmo, GoPro, iPhone, Android; .mp4 .mov .mts .mkv; HEVC, 10-bit, HDR, landscape or sideways). It makes `<project>/source.mp4` (vertical 1080×1920, 30 fps, SDR) and prints its path: **use `source.mp4` as `src` everywhere, never the original file.** Then it writes `mine.wav` and `words.json` and prints the transcript as `index:word@seconds`. If a phone upload fails because the file is too big (4K camera files often are), tell them to export it at 1080p in their camera app (e.g. DJI Mimo) and attach that, or use the Raw footage folder on their computer. Find where speech starts and ends (`ffmpeg -i <project>/mine.wav -af silencedetect=noise=-32dB:d=0.3 -f null -`). If tools can't install or the speech model can't download, say so plainly and stop. Never fake an edit.
 
-## 3. Storyboard first (always)
+## 3. Edit first, storyboard after (always)
 
-Read the transcript like an editor and show the storyboard **in chat**: the hook, highlighted words, each effect and the line it lands on, zoom punches, any floating cards and which clip each uses, and any transcript words you're unsure of. Wait for a yes. Never make a spreadsheet or document for it.
+**Don't stop for approval before the first edit.** Their Studio picks are the go-ahead. Read the transcript like an editor, decide quickly (the hook, highlighted words, each effect and the line it lands on, zoom punches, floating cards), and render. Keep thinking short: a good first edit fast beats a perfect plan slow.
+
+Then deliver the video **with its storyboard in chat**: a short list of what you did (time · effect or change · the words it sits on), plus any transcript words you were unsure of, and end with: "Want anything changed? Tell me what to swap, move or remove." When they ask for changes, update `edit.json` and re-render; don't redo choices they didn't mention. Never make a spreadsheet or document for the storyboard.
 
 ## 4. Write `<project>/edit.json`
 
@@ -151,7 +153,7 @@ Rules:
 - **Every effect must make sense on its own line.** Add one only where the words literally call for it: a list → checklist, a number or growth → chart, a text or message they mention → text thread or notification, a before/after → before/after, a name or intro → name intro. If nothing on a line calls for an effect, use none there.
 - **Never invent.** Text inside an effect uses their exact words (or a short, plain version of them). No made-up headlines, app names, senders, news framing ("Local family reports"), brands or numbers they didn't say.
 - **Match their tone.** Playful effects only on playful lines; calm, faith or heartfelt lines get calm effects or none.
-- **In the storyboard, list each effect with the words it sits on and why it fits,** so they can cut any they don't like before you render.
+- **In the storyboard you send with the finished video, list each effect with the words it sits on,** so they can ask to swap or remove any.
 - **Photo-print (Polaroid) effects** (`orbit`, `photo_wall`, `shutter`, `name_intro`, `push_back`) only when the line is about a memory, a moment, a photo, their family or life, or introducing themselves, AND they have real photos for it (attached, or in their B-roll library). Never fill them with stills from the talking video or the Studio's example photos. At most one per video; if nothing fits, use a non-photo effect instead.
 - 2 to 5 effects for videos under 45 seconds, up to 8 for long ones, each on the line it fits (the Studio's "best for" note).
 - Captions hide automatically under full-screen and big-card effects.
@@ -215,15 +217,15 @@ Deliver each video with a short note: preset, colors, hook, effects and where th
 
 ## 7. Batch and versions
 
-- **Several videos at once:** prepare all, show one combined storyboard (one short block per video), wait for one yes, then render one at a time and deliver each as it finishes. Suggest 3 to 5 videos per sitting; more uses a lot of the creator's Claude usage.
-- **"Give me 3 versions"** (or 2 to 5): same video, different hooks and opening, a different pick of effects, and (if asked) a different order of their own sentences. Name them `-v1`, `-v2`, `-v3`. Show all hooks in the storyboard first.
+- **Several videos at once:** prepare all, then render one at a time without stopping for approval, and deliver each as it finishes with its own short storyboard. Suggest 3 to 5 videos per sitting; more uses a lot of the creator's Claude usage.
+- **"Give me 3 versions"** (or 2 to 5): same video, different hooks and opening, a different pick of effects, and (if asked) a different order of their own sentences. Name them `-v1`, `-v2`, `-v3`. List each version's hook in its storyboard.
 - Default is 1 version per video.
 
 ## YouTube videos ("Brand Dream Team: edit my YouTube video")
 **Long videos never go through the chat.** Claude chats can't take files over about 500 MB, and an 8-minute phone video is usually 1–3 GB. YouTube edits run on their computer, in the Claude desktop app, from `Desktop/Brand Dream Team/Raw footage/` (the file they name in the picks, or the newest video there). If they're on their phone, try to attach a long video, mention a size limit or an upload that failed, or the folder has no video, reply right away with these steps and nothing else:
 1. On your computer, put the video in **Desktop → Brand Dream Team → Raw footage** (AirDrop or iCloud/Google Photos to the computer first if it's on your phone).
 2. Open the **Claude desktop app** on that computer and paste your picks in a new chat. Don't attach the video.
-3. Claude finds it in the folder and shows you the plan first.
+3. Claude finds it in the folder and edits it.
 YouTube editing needs a computer. If they don't have one, say so kindly and offer what works from the phone (Reels and Vlogs). Never suggest exporting, compressing or splitting the video.
 
 Wide (16:9, 1920×1080) talking videos: frosted cards, a split panel the speaker slides away from, bold white type with accent words in their accent font, two-line subtitles at the bottom left.
@@ -245,15 +247,15 @@ python3 scripts/yt_look.py "<project>"
 **Studio edit names → `yt` keys** (only use the ones they picked; place each on the line it fits, one at a time, words from their own transcript):
 Big title → `titles` · Checklist → `checklist` · Slide-over list → `list` · Slide-over text → `compare` · Before / after → `compare` with `thumbs` · Slide-over screen → `fx` `panel_app` (their screen recording or screenshot) · Showcase grid → `presets` · and in `fx`: Name card `name`, Corner words `corner`, Corner note `note`, Call to action `cta`, Clock card `clock`, Day counter `days`, #1 meter `meter`, Message pop-up `message`, Calculator `calc`, Pop-up plan `plan`, Phone + folder `phone`/`folder`, Glass type `glass_type`, Cover story `cover_story`, Labels `labels`, Keyword cloud `keyword_cloud`, Terminal `terminal`, Style cards `style_cards`, Feature tags `feature_tags`, Prompt box `prompt_box`, Screenshot drop `screenshot_drop`, Sale notifications `sale_notifications`, iPhone notification `iphone_notification`, Digital zoom `digital_zoom`, Green screen `green_screen`, Push-back reveal `push_back`, Photo wall `photo_wall`.
 Effects that need pictures (style cards, photo wall, push-back, screenshot drop, green screen picture) use the creator's own photos or screenshots, never stock or someone else's. If they didn't attach any, ask, or skip that effect and say so.
-`yt` also holds `accent` (subtitle words drawn in the accent font). Send the plan with timestamps first; render after they confirm.
+`yt` also holds `accent` (subtitle words drawn in the accent font). Render straight away, then send the video with its storyboard (timestamps · edit · words) so they can ask for changes.
 Brand: colors come from their `palette` (accent → the light accent on dark glass and a deeper shade on white cards; `on_accent` → text on accent pills), and fonts follow their reel preset (`"look"`). Their `brand_fonts` apply here too (or `yt.fonts` to override just the YouTube look). Never use Destiny's pinks for someone else's video unless their palette is pink. Never color-grade the footage; HDR is converted to SDR only.
 
 ## 9. Vlogs ("Brand Dream Team: edit my vlog")
 The picks name one of 11 looks plus its text, a title color and optional extras. Use `scripts/vlog_styles.py`:
 1. Look at every clip (frames + any speech) and pick the best moments, in the order they were filmed: about 1–1.3 s each (mini vlog about 0.85 s). The length follows their clips; don't pad or force 30/60/90 s.
-2. Send the storyboard (clip, moment, why) and wait for a yes.
-3. Write `<project>/vlog.json` (format at the top of the script): `style` (glimpse, dayinmylife, adayin, weekenddiaries, dailyvlog, minivlog, weekendglow, travel, scriptdiaries, recap, morning), `text` (their fields, in order), `color` (title color hex), `extras`, `clips` [{file, start, dur, label}] (labels only matter for Time stamps), `name`.
-4. `python3 scripts/vlog_styles.py "<project>"` → `<project>/out/<name>.mp4`.
+2. Write `<project>/vlog.json` (format at the top of the script): `style` (glimpse, dayinmylife, adayin, weekenddiaries, dailyvlog, minivlog, weekendglow, travel, scriptdiaries, recap, morning), `text` (their fields, in order), `color` (title color hex), `extras`, `clips` [{file, start, dur, label}] (labels only matter for Time stamps), `name`.
+3. `python3 scripts/vlog_styles.py "<project>"` → `<project>/out/<name>.mp4`.
+4. Deliver it with the storyboard (clip · moment) so they can ask to swap or drop any.
 Rules: no music (they add a sound in the app), no color grade (HDR → SDR only), the clips keep their own look. Their own saved vlog presets (My Presets) come before these looks when picked. Offer to make it a carousel when done.
 
 ## Carousels ("make it a carousel")

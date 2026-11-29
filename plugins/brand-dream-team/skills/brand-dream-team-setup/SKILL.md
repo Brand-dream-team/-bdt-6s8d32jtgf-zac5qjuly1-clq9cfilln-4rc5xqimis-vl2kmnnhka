@@ -133,7 +133,7 @@ Triggered by "Set up my Brand Dream Team folders". Only works in the **Claude de
 3. Add a short `Start here.txt` in `Brand Dream Team/`: what each folder is for, and "Paste your Studio picks in Claude and say: Edit everything in Raw footage."
 4. Tell them in 3 lines: the folders are on their Desktop, drop videos into **Raw footage**, finished edits land in **Ready to post**.
 
-**When editing from folders:** take new videos from `Raw footage` (and `B-roll` when the picks ask for B-roll), show each storyboard and wait for a yes, save finished videos to `Ready to post` named `<date> <short title>.mp4`, never delete originals, and log each one in `library` (Status "Ready to post") plus one `activity`.
+**When editing from folders:** take new videos from `Raw footage` (and `B-roll` when the picks ask for B-roll), edit without stopping for approval, send each video with its storyboard, save finished videos to `Ready to post` named `<date> <short title>.mp4`, never delete originals, and log each one in `library` (Status "Ready to post") plus one `activity`.
 
 ## Running the team
 

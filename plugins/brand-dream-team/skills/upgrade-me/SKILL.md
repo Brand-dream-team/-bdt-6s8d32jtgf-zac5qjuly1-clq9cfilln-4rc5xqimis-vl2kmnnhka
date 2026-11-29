@@ -5,7 +5,7 @@ description: Use when a Brand Dream Team creator says "upgrade me", "update me",
 
 # Upgrade me
 
-Current version: **1.4.4** (the `version` in this plugin's `.claude-plugin/plugin.json`).
+Current version: **1.5.0** (the `version` in this plugin's `.claude-plugin/plugin.json`).
 
 The creator never deletes files or re-uploads anything. Keep every step short and friendly.
 
@@ -33,6 +33,7 @@ Nothing to do. The Studio is one shared page that's always the newest version. T
 One short message: their version number, what's new (from the list below, newest first), and one thing to try.
 
 ### What's new
+- **1.5.0**: Faster edits. Claude edits your video right away, then shows you what it did so you can ask for changes.
 - **1.4.4**: Better lip sync on long videos, and sound effects only land on moments you can see happen (none on YouTube videos).
 - **1.4.1**: YouTube videos are edited on your computer from your Raw footage folder, so long videos never hit the chat's size limit. If one is too big, Claude tells you exactly what to do.
 - **1.4.0**: YouTube editing is here: 33 edits for wide videos (slide-over panels, glass type, checklists, notifications and more), open with your strongest moment, and 3 Shorts from every video. Plus a new Vlog tab with 11 vlog looks: change the words and color, and your clips keep their own look.
