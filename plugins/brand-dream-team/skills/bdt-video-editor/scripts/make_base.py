@@ -76,12 +76,14 @@ if not os.path.exists(base):
         z = 1.0 if i % 2 == 0 else CFG.get("punch", 1.12)
         cw, ch = int(vw / z) // 2 * 2, int(vh / z) // 2 * 2
         cx, cy = (vw - cw) // 2, int((vh - ch) * 0.3)
-        d = b - a
+        # Lip sync: every piece gets exactly nf whole frames AND exactly nf/30 s of audio, so hundreds of cuts
+        # can't add up to drift. Audio is taken from the same instant and resynced to the video clock.
+        nf = max(1, round((b - a) * 30)); d = nf / 30
         sp = os.path.join(segdir, f"s{i:03d}.mp4"); lst.append(sp)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-i", SRC, "-t", f"{d:.3f}",
-                        "-vf", f"{SDRVF}fps=30,crop={cw}:{ch}:{cx}:{cy},scale={W}:{H}:flags=lanczos,setsar=1",
-                        "-af", f"afade=t=in:d=0.015,afade=t=out:st={max(0, d - 0.02):.3f}:d=0.02,aresample=48000",
-                        "-c:v", "libx264", *TAGS, "-preset", "veryfast", "-crf", "16", "-c:a", "pcm_s16le", "-f", "matroska", sp + ".mkv"], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-i", SRC, "-t", f"{d + 0.2:.3f}",
+                        "-vf", f"{SDRVF}fps=30,setpts=PTS-STARTPTS,crop={cw}:{ch}:{cx}:{cy},scale={W}:{H}:flags=lanczos,setsar=1",
+                        "-af", f"aresample=48000:async=1:first_pts=0,asetpts=PTS-STARTPTS,apad,atrim=0:{d:.6f},afade=t=in:d=0.015,afade=t=out:st={max(0, d - 0.02):.3f}:d=0.02",
+                        "-frames:v", str(nf), "-c:v", "libx264", *TAGS, "-preset", "veryfast", "-crf", "16", "-c:a", "pcm_s16le", "-f", "matroska", sp + ".mkv"], check=True)
         lst[-1] = sp + ".mkv"
     open(os.path.join(segdir, "list.txt"), "w").write("".join(f"file '{x}'\n" for x in lst))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", os.path.join(segdir, "list.txt"),

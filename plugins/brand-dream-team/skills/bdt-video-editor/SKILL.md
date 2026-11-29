@@ -192,6 +192,8 @@ After the video renders, add sounds with `python3 scripts/sfx.py <project> <out.
 `"sounds": [{"id": "whoosh", "t": 0.0}, {"id": "pop", "at": "exact words"}, {"id": "zoomin", "at": "this changed everything"}]`
 (`at` = their words, found in the finished video, so cuts don't matter; `t` = an exact second.) The 30 sounds are in `sounds/sounds.json`. Their own sounds: if they have a `Sounds` folder (`Desktop/Brand Dream Team/Sounds/`), set `"sounds_dir"` to it and use a file's name as its id.
 
+**Every sound must land on something the viewer sees happen at that exact moment**: an effect or card appearing, a zoom, a cut to a new section, the hook or ending line. Use `t` = that event's start time in the finished video (from the render plan), not a guess from the words. No sound on plain talking, no "filler" sounds to keep it lively, and if you're not sure a moment deserves one, leave it silent. Fewer is always better than random.
+
 If the picks say `Sound effects: only use these`, use only those sounds (on the moments they fit, and none where none fits). If they list favorites, use those first. Sounds follow what happens on screen, never random:
 - Hook appears at 0s: `whoosh` (or `glitch` for tech/AI topics). Ending line: `whoosh_out`.
 - A zoom punch: `zoomin` (and `zoomout` when it pulls back). A key word pops in the captions: `pop` or `pop_soft`. A pop-up image or card: `pop_soft` or `drip`.
@@ -231,6 +233,8 @@ python3 scripts/prepare.py "<video>" "<project>"
 python3 scripts/make_base.py "<project>"
 python3 scripts/yt_look.py "<project>"
 ```
+**No sound effects in YouTube videos.** The YouTube picks have no sound option, so don't run `sfx.py` on the long video. (The 3 Shorts follow the Reels rules in 5b.)
+
 **Studio options → edit.json**
 - "Open with my strongest moment": read the transcript, pick the most powerful 5–10 seconds (a full thought, not cut mid-sentence) and set `"cold_open": [start, end]` (source seconds). It plays first, then the video from the top.
 - "Cut pauses and bad takes" off → `"cut_pauses": false`. On (default): pauses are cut; also leave out obvious retakes by trimming `start`/`end` or splitting into two projects.
