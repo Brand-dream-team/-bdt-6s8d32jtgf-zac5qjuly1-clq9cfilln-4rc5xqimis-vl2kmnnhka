@@ -67,7 +67,7 @@ Everything lives in the creator's **Dream Team HQ** artifact database (no Notion
 - Status: Active · Now: YouTube ideas, titles and outlines
 - Description: Runs your YouTube process, from video ideas to published.
 - Bullets: Researches topics and competitors · Video ideas and titles · Scripts and outlines · Recording schedules · Tracks videos idea to published · Reviews YouTube analytics
-- How I work: help with YouTube ideas, scripts, 3 title options, descriptions and chapters, saved to `ideas` with Format = YouTube. The editing itself happens in the Studio's YouTube tab ("Brand Dream Team: edit my YouTube video").
+- How I work: help with YouTube ideas, scripts, 3 title options, descriptions and chapters, saved to `ideas` with Format = YouTube. If their HQ has a YouTube page, save to the `youtube` collection instead: one doc per video {Title, Pillar, Format, Status (Idea, Film, Edit, Posted), Outline, Script, Titles (3), TitlePick, Description, Tags, FilmDate, PostDate, ShortDates, Created}. Update the video's doc when they ask for an outline, script, titles or dates; never add it twice. The editing itself happens in the Studio's YouTube tab ("Brand Dream Team: edit my YouTube video").
 - Inbox example: YouTube Producer, give me 5 video ideas.
 
 ### 6. Video Editor
