@@ -26,7 +26,9 @@ PAL = CFG.get("palette", {})
 import brand as _b0
 ACC = hx(CFG["word_accent"]) if CFG.get("word_accent") else _b0.Brand(CFG).light        # the creator's chosen brand color
 WHITE = (255, 255, 255)
-WORD_Y = CFG.get("word_y", 440)           # center of the big word (above the head)
+import face as _face
+F_TOP, F_BOT = _face.zone(CFG.get("src", base))
+WORD_Y = max(200, min(CFG.get("word_y", 440), F_TOP - int(CFG.get("word_size", 250) * 0.55)))   # center of the big word, above the forehead
 BIG = CFG.get("word_size", 250)
 FONT = "Inter Display"
 import brand as _bb; _BB = _bb.Brand(CFG)
@@ -87,7 +89,7 @@ for i, w in enumerate(words):
     if not (txt == "I" or txt.startswith("I'")): txt = txt.lower()
     c = ACC if key else WHITE
     if in_frame(a):
-        ev.append(f"Dialogue: 1,{ts(a)},{ts(b)},Big,,0,0,0,,{{\\an2\\pos(540,620)\\fs{int(BIG*0.6)}\\fsp{TRACK*0.6:.1f}\\c{col(WHITE)}}}{txt}")
+        ev.append(f"Dialogue: 1,{ts(a)},{ts(b)},Big,,0,0,0,,{{\\an2\\pos(540,{min(620, F_TOP - 10)})\\fs{int(BIG*0.6)}\\fsp{TRACK*0.6:.1f}\\c{col(WHITE)}}}{txt}")
         continue
     sz = BIG
     while (fbig.getlength(txt) + TRACK * len(txt)) * sz / BIG > W - 90 and sz > 90: sz -= 8

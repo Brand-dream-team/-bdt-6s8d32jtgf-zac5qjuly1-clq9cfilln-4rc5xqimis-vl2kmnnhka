@@ -1,6 +1,7 @@
 """Brand Dream Team preset: Pink Pop.
-Small line, huge keyword in the pop color, small line. Optional floating photo cards made from the
-creator's own B-roll or photos, each timed to the moment they talk about it.
+Small line, huge keyword in the pop color, small line, always under the chin. Photo cards from the
+creator's own photos or B-roll orbit around her during the hook (passing behind her, never over her face),
+plus optional floating cards timed to the moment they talk about it.
 usage: python3 pinkpop.py <project folder> [edit.json]   (run make_base.py first)"""
 import json, subprocess, os, sys, re, random
 import os as _os2, sys as _sys2
@@ -98,7 +99,7 @@ def find(phrase, after=0.0):
         if ws[i:i+len(seq)] == seq and words[i]["t"] >= after: return words[i]["t"]
     return None
 
-events = []; overlays = []; blur_ranges = []
+events = []; overlays = []; blur_ranges = []; HOOK_EV = []
 
 if True:
     import brand as _b, colorsys as _cs
@@ -110,7 +111,9 @@ if True:
         POP = tuple(int(c * 255) for c in _cs.hsv_to_rgb(_h, max(_s, 0.62) if _s > 0.08 else _s, max(_v, 0.92)))
     POPA = ass_col(POP); SHADA = "&H3A0A24&" if POP == hx("#FF5FA2") else ass_col(mix(POP, (8, 0, 12), 0.82))
     SMALL_F, KW_F = "BDT Mont Bold", "BDT Mont Black"
-    CY = CFG.get("caption_y", 1330)
+    import face as _face
+    F_TOP, F_BOT = _face.zone(SRC)
+    CY = max(CFG.get("caption_y", 1330), F_BOT + 250)          # the big word and its lines sit under the chin, never on the face
     def lockup(top, kw, bot, s_top, s_kw, s_bot, t_end, cy):
         fsz = 215; f = pfont(KW_F, fsz)
         while f.getlength(kw.upper()) > W - 90 and fsz > 70: fsz -= 6; f = pfont(KW_F, fsz)
@@ -135,7 +138,8 @@ if True:
     if hook:
         l2 = hook.get("line2", "").split(); kwh = l2[-1].strip(".") if l2 else ""
         top = (hook.get("line1", "") + " " + " ".join(l2[:-1])).strip()
-        lockup(top, kwh, hook.get("pink_sub", ""), 0.05, 0.35, 0.6, hook_end, CY)
+        _n0 = len(events); lockup(top, kwh, hook.get("pink_sub", ""), 0.05, 0.35, 0.6, hook_end, CY)
+        HOOK_EV = events[_n0:]; del events[_n0:]          # the hook stays on screen even while the photo orbit plays
     prev_kw_t = -99
     for gi, g in enumerate(groups):
         if hook and g[0]["t"] < hook_end: continue
@@ -153,7 +157,7 @@ if True:
     spots = [(50, 130, -4), (730, 170, 4), (70, 560, 3), (750, 590, -4), (400, 90, -2)]
     photos = CFG.get("photos", [])
     placed = []
-    for k, ph in enumerate(photos[:8]):
+    for k, ph in enumerate([q for q in photos if isinstance(q, dict)][:8]):   # plain paths are for the orbit
         if ph.get("at"):
             s0 = find(ph["at"].lower(), ph.get("after", 0.0))
             if s0 is None: print("photo cue not found:", ph["at"]); continue
@@ -196,7 +200,7 @@ Style: Cap,BDT Inter Regular,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-""" + "\n".join(_quiet(events, WORK)) + "\n"
+""" + "\n".join(HOOK_EV + _quiet(events, WORK)) + "\n"
 assp = os.path.join(WORK, f"caps_{STYLE}.ass"); open(assp, "w").write(ass)
 
 # ---------- composite ----------

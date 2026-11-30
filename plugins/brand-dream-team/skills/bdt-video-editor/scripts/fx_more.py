@@ -67,11 +67,15 @@ class Orbit(Base):
         super().__init__(P, first)
         s.pols = [fx.polaroid(p, 260, d) for p, d in zip(pics(P, 3), (-8, 6, -4))]
         s.word = accent_text(P["word"], 150) if P.get("word") else None
+        try:                                  # cards in front pass below the chin, never over the face
+            import face as _face; ft, fb = _face.zone(CTX.get("video") or os.path.join(CTX["work"], "source.mp4"))
+        except Exception: ft, fb = 560, 1200
+        s.cy = (ft + fb) / 2; s.ry = max(150, fb + 175 - s.cy)
     def draw(s, bg, t, dur):
         f = bg.copy(); m = s.mask(f); a = ease(t / 0.4) * (1 - ease((t - dur + 0.35) / 0.35)); items = []
         for j, p in enumerate(s.pols):
             ang = t * 1.6 + j * 2 * math.pi / max(1, len(s.pols)); dp = math.sin(ang)
-            items.append((dp, scale_rgba(p, 0.78 + 0.28 * (dp + 1) / 2), 540 + 420 * math.cos(ang), 1130 + 150 * dp))
+            items.append((dp, scale_rgba(p, 0.78 + 0.28 * (dp + 1) / 2), 540 + 420 * math.cos(ang), s.cy + s.ry * dp))
         items.sort(key=lambda z: z[0])
         for d, p, x, y in items:
             if d < 0: over(bg, p, x - p.shape[1] / 2, y - p.shape[0] / 2, a)

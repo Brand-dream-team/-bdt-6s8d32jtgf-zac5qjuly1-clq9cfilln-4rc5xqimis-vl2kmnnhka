@@ -68,14 +68,17 @@ for k, t in enumerate(TITLES):
     lines_t = [x for x in (t.get("line1", ""), t.get("line2", "")) if x]
     fs = 150 if k == 0 else 120
     while any(twidth(x, fs, t.get("italic")) > W - 110 for x in lines_t) and fs > 60: fs -= 4
-    y = 330
+    import face as _f0; _ft, _ = _f0.zone(CFG.get("src", base))
+    y = max(150, min(330, _ft - 20 - int(fs * 0.86) * (len(lines_t) - 1)))   # last line ends above the forehead
     for x in lines_t:
         ev.append(f"Dialogue: 3,{ts(a)},{ts(b)},S,,0,0,0,,{{\\an2\\pos(540,{y})\\fn{BOLD}\\fs{fs}\\fsp-6\\c{col(WHITE)}{GLOW}\\fad(120,120)}}{tline(x, fs, t.get('italic'))}")
         y += int(fs * 0.86)
     cues.append({"id": "whoosh", "t": a})
 
 # ---- captions: one white word at a time, a few inches under the chin
-CY = CFG.get("caption_y", 1360); CS = 100
+import face as _face
+F_TOP, F_BOT = _face.zone(CFG.get("src", base))
+CY = min(1560, max(CFG.get("caption_y", 1360), F_BOT + 70)); CS = 100   # never on the face
 CAPB = _bb.ass_name(os.path.join(F, "InterDisplay-Black.otf"))
 EMPH = [[norm(x) for x in e.split()] for e in CFG.get("emphasis", [])]
 ws = [norm(x["w"]) for x in words]; key = [False] * len(words)

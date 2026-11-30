@@ -319,7 +319,10 @@ def ts(x):
     x = max(0, x); h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
-X0, Y1, Y2 = 64, 1268, 1384   # line baselines (bottom-left anchored)
+import face as _face
+_FT, _FB = _face.zone(SRC)
+_OFF = max(0, min(1800 - 1384, _FB + 130 - 1268))   # push captions below the chin
+X0, Y1, Y2 = 64, 1268 + _OFF, 1384 + _OFF   # line baselines (bottom-left anchored)
 def word(w, big, new, shadow):
     base = r"\alpha&H70&" if shadow else r"\alpha&H00&"
     fin = "&H70&" if shadow else "&H00&"

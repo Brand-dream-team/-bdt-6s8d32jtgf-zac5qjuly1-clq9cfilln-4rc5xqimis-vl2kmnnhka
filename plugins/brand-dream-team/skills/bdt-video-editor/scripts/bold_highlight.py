@@ -321,14 +321,18 @@ def hook2(name, line1, line2, sub=None):
     f1 = _BB.hook(88 * SS)
     txt = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(txt)
     cx = CW * SS // 2
-    d.text((cx, 100 * SS), line1, font=f1, fill="white", anchor="mm")
+    # both hook lines sit in the highlight box, slightly tilted, like a marker swipe
+    box = Image.new("RGBA", im.size, (0, 0, 0, 0)); bd = ImageDraw.Draw(box)
+    for k, (ln, yc) in enumerate(((line1, 100), (line2, 205))):
+        if not ln: continue
+        wl = f1.getlength(ln)
+        bd.rectangle([cx - wl / 2 - 24 * SS, (yc - 50) * SS, cx + wl / 2 + 24 * SS, (yc + 52) * SS], fill=BLUSH + (255,))
+        bd.text((cx, yc * SS), ln, font=f1, fill=INK, anchor="mm")
+    box = box.rotate(2.2, resample=Image.BICUBIC, center=(cx, 150 * SS))
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    a = txt.split()[3].filter(ImageFilter.GaussianBlur(12 * SS)).point(lambda v: int(v * 0.5)); sh.putalpha(a)
-    im = Image.alpha_composite(im, sh); im = Image.alpha_composite(im, txt)
+    sh.putalpha(box.split()[3].filter(ImageFilter.GaussianBlur(14 * SS)).point(lambda v: int(v * 0.35)))
+    im = Image.alpha_composite(im, sh); im = Image.alpha_composite(im, box)
     d = ImageDraw.Draw(im)
-    w2 = f1.getlength(line2)
-    d.rectangle([cx - w2 / 2 - 22 * SS, 152 * SS, cx + w2 / 2 + 22 * SS, 256 * SS], fill=BLUSH + (255,))
-    d.text((cx, 205 * SS), line2, font=f1, fill=INK, anchor="mm")
     if sub:
         fs = font("InterDisplay-SemiBold.otf", 60 * SS)
         st = Image.new("RGBA", im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
@@ -352,9 +356,11 @@ def add(card, x, y, start, dur, fin=None, fout=None):
     auto = dur > 0.5
     overlays.append((path, x - 40, y - 40, start, min(start + dur, total), auto if fin is None else fin, auto if fout is None else fout))
 
+import face as _face
+_FT, _FB = _face.zone(CFG["src"])
 hk = CFG.get("hook")
 if hk:
-    hd = hk.get("dur", 6.0); y = hk.get("y", 120); sat = hk.get("sub_at", 2.2)
+    hd = hk.get("dur", 6.0); y = min(hk.get("y", 120), max(20, _FT - 440)); sat = hk.get("sub_at", 2.2)
     p1, _ = hook2("hook_a.png", hk["line1"], hk["line2"])
     overlays.append((p1, 0, y, 0.0, sat, True, False))
     p2, _ = hook2("hook_b.png", hk["line1"], hk["line2"], hk.get("sub"))
@@ -452,7 +458,7 @@ def ts(x):
     x = max(0, x); h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
-CY = CFG.get("caption_y", 1150)
+CY = max(CFG.get("caption_y", 1150), _FB + 60)            # captions and big italic words stay under the chin
 def word2(w, new, shadow):
     base = r"\alpha&H70&" if shadow else r"\alpha&H00&"
     fin = "&H70&" if shadow else "&H00&"

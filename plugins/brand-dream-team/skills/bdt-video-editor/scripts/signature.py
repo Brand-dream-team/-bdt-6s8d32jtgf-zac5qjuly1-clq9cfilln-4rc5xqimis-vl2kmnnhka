@@ -20,7 +20,9 @@ WORK = os.path.abspath(sys.argv[1]); CFG = json.load(open(os.path.join(WORK, sys
 base = os.path.join(WORK, "base.mp4")
 W, H, FPS = 1080, 1920, 30
 B = _bb.Brand(CFG); ACC = tuple(int(a + (b - a) * 0.15) for a, b in zip(B.light, B.deep)); WHITE = (255, 255, 255)
-CY = int(CFG.get("word_y", 430))
+import face as _face
+F_TOP, F_BOT = _face.zone(CFG.get("src", base))
+CY = max(250, min(int(CFG.get("word_y", 430)), F_TOP - 150))   # words stay above the forehead
 def norm(s): return s.lower().strip(",.!?\"'")
 words = [w for w in json.load(open(os.path.join(WORK, "timeline_words.json"))) if w["w"].strip()]
 for w in words:

@@ -18,6 +18,9 @@ You edit a creator's videos into finished vertical (1080×1920) videos in the st
 
 Work in a project folder per video (e.g. `projects/<short-name>/`). Deliver finished files in the chat (and to `Ready to post` when using folders).
 
+## The face rule (every preset)
+Text never covers the creator's face. `scripts/face.py` finds the face once per video (cached as `face_zone.json`), and every preset places its hook, captions, words, labels and orbit cards above the forehead or below the chin on its own. Still check frames before sending; if anything touches the face, move it.
+
 ## 1. Read the picks
 
 Studio picks arrive as lines like `Preset: Pink Pop`, `Colors: Guided Blush (...)`, `Captions: ...`, `Effects: ...`, `Floating cards: ...`, `Post caption: ...`. Follow them. If there are no picks, ask only what's missing with tap options: preset (The Original Yap, Signature Talk, Soft Glass, Bold Highlight, Pink Pop, Typewriter, Pink Label, Chunky Word) and colors (default: their Brand DNA colors, else Guided Blush). `palettes.json` has every palette's role colors.
@@ -172,6 +175,7 @@ Cards float in **right when the creator talks about that moment**, so they mean 
 - `... photos or clips I'm attaching` → use those, each at the line it fits.
 - `none`, or no B-roll available → leave `photos` out. If B-roll is missing but they wanted cards, say so and offer to add them once they attach some.
 - At most 2 cards on screen at once; each stays about 2.6 s.
+- With photos, the hook moment also gets an Orbit: the cards circle the head, passing above the forehead and below the chin.
 
 ### Typewriter: `plan.json`
 ```json
@@ -179,7 +183,7 @@ Cards float in **right when the creator talks about that moment**, so they mean 
  "pages": [{"a": 0.0, "b": 2.3, "big": "CLARITY?", "small": "STOP WAITING FOR A SIGN"}],
  "splits": [{"a": 16.3, "b": 18.2, "broll": "<B-roll clip>", "crop_y": 360, "ss": 0}]}
 ```
-Times are in the **cut** timeline (`timeline_words.json` `t` values). Pages: 1 to 3 white title pages (big word + small line) on key moments, the first one as the hook. Splits: 1 to 3 B-roll-on-top moments that match what they say (skip if no B-roll). Captions are typed on automatically.
+Times are in the **cut** timeline (`timeline_words.json` `t` values). Pages: 1 to 3 white title pages (big word + small line) on key moments, the first one as the hook. Splits: 1 to 3 B-roll-on-top moments that match what they say. `broll` can be a clip or a photo (photos get a slow push-in); always use their B-roll here, never a words card. Optional `"accent"` sets the page eyebrow color. Captions are typed on automatically and never run over a split.
 
 ### Pink Label
 Caps captions 2 to 3 words at a time, pink text on solid black label boxes, centered just under the face; the hook shows in the same style, bigger, near the top for the first seconds. Text color = the palette `accent` (falls back to pink #F79EBB if the accent is too dark to read on black). Optional in `edit.json`: `label_text`, `label_box` (HEX), `caption_size` (small, medium, large), `caption_y` (default 1250), `hook_y` (default 360). Move `caption_y` up or down if a frame check shows the label covering the mouth or chin. No pop-up cards in this preset; zoom punches still apply.
