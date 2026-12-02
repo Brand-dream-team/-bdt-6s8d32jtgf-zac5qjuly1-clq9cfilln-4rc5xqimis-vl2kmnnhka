@@ -142,7 +142,6 @@ Also add to edit.json when used:
 - `photo_wall` (Photo wall): 6 photos pin up behind them
 - `green_screen` (Green screen): `image` becomes the background, or a title card from `title`
 - `frame_break` (Frame break): a frame drops and they stay in front of it; `handle`
-- `paper_cut` (Paper cut): they become a cut-out on a notebook page; `tag`
 - `push_back` (Push-back reveal): the video shrinks to a card with photos around it
 - `zoom_through` (Zoom-through cut): zoom-blur into a flash, for a topic change
 - `digital_zoom` (Digital zoom): black-and-white punch-in; `word`

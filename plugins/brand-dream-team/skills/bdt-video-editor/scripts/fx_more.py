@@ -449,7 +449,7 @@ class WhitePage(Base):
         a = ease(t / 0.15) * (1 - ease((t - dur + 0.15) / 0.15)); bg[:] = bg * (1 - a) + s.page(n) * a
 
 MORE = {"orbit": Orbit, "glass_type": GlassType, "phone": PhoneMockup, "checklist": Checklist, 
-        "screenshot": ScreenshotDrop, "green_screen": GreenScreen, "frame_break": FrameBreak, "paper_cut": PaperCut,
+        "screenshot": ScreenshotDrop, "green_screen": GreenScreen, "frame_break": FrameBreak, 
          "push_back": PushBack, "labels": Labels, "digital_zoom": DigitalZoom, "cover_story": CoverStory,
         "photo_wall": PhotoWall, "zoom_through": ZoomThrough, "keyword_cloud": KeywordCloud, "style_cards": StyleCards,
         "feature_tags": FeatureTags, "text_thread": TextThread, "before_after": BeforeAfter, "name_intro": NameIntro,
