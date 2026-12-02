@@ -448,9 +448,9 @@ class WhitePage(Base):
         total = sum(len(l) for l in s.lines); n = int(total * min(1, max(0, (t - 0.25) / max(0.5, dur - 1.0))))
         a = ease(t / 0.15) * (1 - ease((t - dur + 0.15) / 0.15)); bg[:] = bg * (1 - a) + s.page(n) * a
 
-MORE = {"orbit": Orbit, "glass_type": GlassType, "phone": PhoneMockup, "checklist": Checklist, "doodle": Doodle,
+MORE = {"orbit": Orbit, "glass_type": GlassType, "phone": PhoneMockup, "checklist": Checklist, 
         "screenshot": ScreenshotDrop, "green_screen": GreenScreen, "frame_break": FrameBreak, "paper_cut": PaperCut,
-        "vertigo": Vertigo, "push_back": PushBack, "labels": Labels, "digital_zoom": DigitalZoom, "cover_story": CoverStory,
+         "push_back": PushBack, "labels": Labels, "digital_zoom": DigitalZoom, "cover_story": CoverStory,
         "photo_wall": PhotoWall, "zoom_through": ZoomThrough, "keyword_cloud": KeywordCloud, "style_cards": StyleCards,
         "feature_tags": FeatureTags, "text_thread": TextThread, "before_after": BeforeAfter, "name_intro": NameIntro,
         "shutter": Shutter, "notify": Notify, "white_page": WhitePage}

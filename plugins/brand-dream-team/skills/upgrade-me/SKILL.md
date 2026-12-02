@@ -5,7 +5,7 @@ description: Use when a Brand Dream Team creator says "upgrade me", "update me",
 
 # Upgrade me
 
-Current version: **1.6.0** (the `version` in this plugin's `.claude-plugin/plugin.json`).
+Current version: **1.6.1** (the `version` in this plugin's `.claude-plugin/plugin.json`).
 
 The creator never deletes files or re-uploads anything. Keep every step short and friendly.
 
@@ -33,6 +33,7 @@ Nothing to do. The Studio is one shared page that's always the newest version. T
 One short message: their version number, what's new (from the list below, newest first), and one thing to try.
 
 ### What's new
+- **1.6.1**: Removed the Doodle and Vertigo effects from the Studio and the editor.
 - **1.6.0**: Text never covers your face. Every look now finds your face and keeps hooks, captions and cards above your forehead or below your chin. Typewriter split screens use your B-roll photo or video, Pink Pop circles your photos around you, Pink Label hooks are clean bold words, and Bold Highlight hooks stack in tilted highlight boxes. The Studio has a Preview / Real edits switch.
 - **1.5.0**: Faster edits. Claude edits your video right away, then shows you what it did so you can ask for changes.
 - **1.4.4**: Better lip sync on long videos, and sound effects only land on moments you can see happen (none on YouTube videos).
